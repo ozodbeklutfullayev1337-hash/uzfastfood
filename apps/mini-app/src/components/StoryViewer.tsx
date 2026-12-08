@@ -29,43 +29,46 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({ story, onClose, onActi
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-[#18181D] flex flex-col justify-between"
+      className="fixed inset-0 z-50 bg-[#1E1916] flex flex-col justify-between max-w-lg mx-auto"
     >
-      <img src={story.image} alt={story.title} className="absolute inset-0 w-full h-full object-cover opacity-75" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0F0F0F] via-transparent to-black/60" />
+      <img src={story.image} alt={story.title} className="absolute inset-0 w-full h-full object-cover opacity-85" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#1E1916] via-[#1E1916]/20 to-black/55" />
 
       <div className="relative z-10 p-4 space-y-3">
-        <div className="w-full h-1 bg-[#121216]/25 rounded-full overflow-hidden">
+        <div className="w-full h-1.5 bg-white/25 rounded-full overflow-hidden">
           <motion.div
             initial={{ width: '0%' }}
             animate={{ width: '100%' }}
             transition={{ duration: 6, ease: 'linear' }}
-            className="h-full bg-[#D4AF37]"
+            className="h-full bg-[#F26522]"
           />
         </div>
         <div className="flex items-center justify-between">
-          <span className="px-3 py-1 rounded-full bg-[#E11D48] text-white text-xs font-bold uppercase tracking-wider">
+          <span className="px-3 py-1 rounded-full bg-[#F26522] text-white text-xs font-extrabold uppercase tracking-wider shadow-orange">
             {story.badge}
           </span>
-          <button onClick={onClose} className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center">
+          <button
+            onClick={onClose}
+            className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center active:scale-95 transition-transform"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
       </div>
 
-      <div className="relative z-10 p-6 pb-10 space-y-4 text-white">
-        <div className="inline-flex items-center gap-1.5 text-[#D4AF37] text-xs font-bold uppercase tracking-widest">
-          <Flame className="w-4 h-4" />
+      <div className="relative z-10 p-6 pb-10 space-y-4 text-white safe-bottom">
+        <div className="inline-flex items-center gap-1.5 text-[#FF7A33] text-xs font-extrabold uppercase tracking-widest">
+          <Flame className="w-4 h-4 fill-[#FF7A33]" />
           {story.title}
         </div>
-        <h2 className="font-serif text-3xl font-bold leading-tight">{story.headline}</h2>
-        <p className="text-sm text-white/80 leading-relaxed">{story.description}</p>
+        <h2 className="text-3xl font-extrabold leading-tight">{story.headline}</h2>
+        <p className="text-sm text-white/85 leading-relaxed">{story.description}</p>
         <button
           onClick={() => {
             onClose();
             onAction();
           }}
-          className="w-full py-4 rounded-2xl bg-[#09090B] text-[#F4F4F5] font-extrabold text-sm tracking-wide shadow-luxury"
+          className="w-full py-4 rounded-2xl btn-brand font-extrabold text-sm tracking-wide active:scale-95 transition-transform"
         >
           {story.ctaText}
         </button>

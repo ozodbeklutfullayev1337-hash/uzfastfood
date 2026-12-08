@@ -12,8 +12,12 @@ interface ComboBuilderProps {
 
 export const ComboBuilder: React.FC<ComboBuilderProps> = ({ products, onClose, onAddCombo }) => {
   const burgers = products.filter((p) => p.price >= 26000 && p.price <= 85000);
-  const fries = products.filter((p) => p.name.toLowerCase().includes('fries') || p.name.toLowerCase().includes('nuggets'));
-  const drinks = products.filter((p) => p.price <= 15000 || p.name.toLowerCase().includes('milkshake'));
+  const fries = products.filter(
+    (p) => p.name.toLowerCase().includes('fries') || p.name.toLowerCase().includes('nuggets') || p.name.toLowerCase().includes('fri')
+  );
+  const drinks = products.filter(
+    (p) => p.price <= 15000 || p.name.toLowerCase().includes('milkshake') || p.name.toLowerCase().includes('cola')
+  );
 
   const [selectedMain, setSelectedMain] = useState<ProductItem | null>(burgers[0] || products[0] || null);
   const [selectedSide, setSelectedSide] = useState<ProductItem | null>(fries[0] || null);
@@ -42,45 +46,62 @@ export const ComboBuilder: React.FC<ComboBuilderProps> = ({ products, onClose, o
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-end justify-center"
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-[#1E1916]/45 backdrop-blur-sm flex items-end justify-center"
     >
       <motion.div
         initial={{ y: '100%' }}
         animate={{ y: 0 }}
         exit={{ y: '100%' }}
-        className="w-full max-w-lg max-h-[92vh] bg-[#09090B] rounded-t-[32px] flex flex-col overflow-hidden"
+        transition={{ type: 'spring', damping: 28, stiffness: 300 }}
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-lg max-h-[92vh] bg-[#FAF5EE] rounded-t-3xl flex flex-col overflow-hidden shadow-warm-lg"
       >
-        <div className="p-5 bg-[#18181D] text-[#FAF7F2] flex items-center justify-between">
+        <div className="p-5 bg-[#FFFFFF] border-b border-[#EFE3D5] flex items-center justify-between">
           <div>
-            <div className="flex items-center gap-1.5 text-[#D4AF37] text-xs font-bold uppercase tracking-widest">
+            <div className="flex items-center gap-1.5 text-[#F26522] text-[11px] font-extrabold uppercase tracking-wider">
               <Sparkles className="w-4 h-4" />
-              SMART COMBO BUILDER • -10% TEJAMKORLIK
+              SMART COMBO • -10% TEJAMKORLIK
             </div>
-            <h2 className="font-serif text-2xl font-bold mt-0.5">O’z Combo menyuingizni tuzing</h2>
+            <h2 className="text-xl font-extrabold text-[#1E1916] mt-0.5">O’z Combo menyuingizni tuzing</h2>
           </div>
-          <button onClick={onClose} className="w-10 h-10 rounded-full bg-[#121216]/10 flex items-center justify-center">
-            <X className="w-5 h-5" />
+          <button
+            onClick={onClose}
+            className="w-9 h-9 rounded-full bg-[#F3E8DC] text-[#1E1916] flex items-center justify-center active:scale-95 transition-transform"
+          >
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-5 overflow-y-auto space-y-6 pb-28">
+        <div className="p-5 overflow-y-auto no-scrollbar space-y-6 pb-8">
           {/* 1. Asosiy taom */}
           <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#F4F4F5]/60">1. Asosiy taomni tanlang</h3>
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#7A6F67]">
+              1. Asosiy taomni tanlang
+            </h3>
             <div className="grid grid-cols-2 gap-2.5">
-              {burgers.slice(0, 6).map((item) => {
+              {(burgers.length > 0 ? burgers : products).slice(0, 6).map((item) => {
                 const active = selectedMain?.id === item.id;
                 return (
                   <button
                     key={item.id}
-                    onClick={() => setSelectedMain(item)}
-                    className={`p-3 rounded-2xl border text-left transition-all ${
-                      active ? 'bg-[#18181D] text-white border-white/10' : 'bg-[#121216] border-white/10/10'
+                    onClick={() => {
+                      haptic('light');
+                      setSelectedMain(item);
+                    }}
+                    className={`p-3 rounded-2xl border text-left transition-all active:scale-95 ${
+                      active
+                        ? 'bg-[#FFF5EF] border-[#F26522] shadow-warm'
+                        : 'bg-[#FFFFFF] border-[#F0E6DA]'
                     }`}
                   >
-                    <img src={item.imageUrl} alt={item.name} className="w-full h-20 object-cover rounded-xl mb-2" />
-                    <div className="font-bold text-xs line-clamp-1">{item.name}</div>
-                    <div className="text-[11px] text-[#D4AF37] font-semibold mt-0.5">{formatUZS(item.price)}</div>
+                    <img
+                      src={item.imageUrl}
+                      alt={item.name}
+                      className="w-full h-24 object-cover rounded-xl mb-2 bg-[#FAF5EE]"
+                    />
+                    <div className="font-bold text-xs text-[#1E1916] line-clamp-1">{item.name}</div>
+                    <div className="text-xs text-[#F26522] font-extrabold mt-0.5">{formatUZS(item.price)}</div>
                   </button>
                 );
               })}
@@ -88,59 +109,84 @@ export const ComboBuilder: React.FC<ComboBuilderProps> = ({ products, onClose, o
           </div>
 
           {/* 2. Fri / Snack */}
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#F4F4F5]/60">2. Fri yoki Snacks</h3>
-            <div className="grid grid-cols-3 gap-2">
-              {fries.map((item) => {
-                const active = selectedSide?.id === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setSelectedSide(item)}
-                    className={`p-2.5 rounded-2xl border text-left ${
-                      active ? 'bg-[#18181D] text-white border-white/10' : 'bg-[#121216] border-white/10/10'
-                    }`}
-                  >
-                    <div className="font-bold text-xs line-clamp-1">{item.name}</div>
-                    <div className="text-[11px] text-[#D4AF37] mt-1">{formatUZS(item.price)}</div>
-                  </button>
-                );
-              })}
+          {fries.length > 0 && (
+            <div className="space-y-2.5">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#7A6F67]">
+                2. Fri yoki Snacks
+              </h3>
+              <div className="grid grid-cols-2 gap-2.5">
+                {fries.map((item) => {
+                  const active = selectedSide?.id === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        haptic('light');
+                        setSelectedSide(item);
+                      }}
+                      className={`p-3 rounded-2xl border text-left transition-all active:scale-95 ${
+                        active
+                          ? 'bg-[#FFF5EF] border-[#F26522] shadow-warm'
+                          : 'bg-[#FFFFFF] border-[#F0E6DA]'
+                      }`}
+                    >
+                      <div className="font-bold text-xs text-[#1E1916] line-clamp-1">{item.name}</div>
+                      <div className="text-xs font-extrabold text-[#F26522] mt-1">{formatUZS(item.price)}</div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* 3. Ichimlik */}
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#F4F4F5]/60">3. Ichimlik tanlang</h3>
-            <div className="grid grid-cols-2 gap-2">
-              {drinks.map((item) => {
-                const active = selectedDrink?.id === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setSelectedDrink(item)}
-                    className={`p-3 rounded-2xl border flex items-center justify-between ${
-                      active ? 'bg-[#18181D] text-white border-white/10' : 'bg-[#121216] border-white/10/10'
-                    }`}
-                  >
-                    <span className="font-bold text-xs">{item.name}</span>
-                    {active && <Check className="w-4 h-4 text-[#D4AF37]" />}
-                  </button>
-                );
-              })}
+          {drinks.length > 0 && (
+            <div className="space-y-2.5">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#7A6F67]">
+                3. Ichimlik tanlang
+              </h3>
+              <div className="grid grid-cols-2 gap-2.5">
+                {drinks.map((item) => {
+                  const active = selectedDrink?.id === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        haptic('light');
+                        setSelectedDrink(item);
+                      }}
+                      className={`p-3 rounded-2xl border flex items-center justify-between transition-all active:scale-95 ${
+                        active
+                          ? 'bg-[#FFF5EF] border-[#F26522] shadow-warm'
+                          : 'bg-[#FFFFFF] border-[#F0E6DA]'
+                      }`}
+                    >
+                      <span className="font-bold text-xs text-[#1E1916] truncate">{item.name}</span>
+                      {active && <Check className="w-4 h-4 text-[#F26522] shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* 4. Sous */}
           <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#F4F4F5]/60">4. Maxsus sous (Bepul)</h3>
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#7A6F67]">
+              4. Maxsus sous (Bepul)
+            </h3>
             <div className="flex flex-wrap gap-2">
               {['Issiq pishloqli sous', 'Firmali BBQ sous', 'Trufelli mayonez', 'Achchiq Chili'].map((s) => (
                 <button
                   key={s}
-                  onClick={() => setSauce(s)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold ${
-                    sauce === s ? 'bg-[#E11D48] text-white' : 'bg-[#141418] text-[#F4F4F5]'
+                  onClick={() => {
+                    haptic('light');
+                    setSauce(s);
+                  }}
+                  className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all active:scale-95 ${
+                    sauce === s
+                      ? 'bg-[#F26522] text-white shadow-orange'
+                      : 'bg-[#F3E8DC] text-[#8C4A27]'
                   }`}
                 >
                   {s}
@@ -150,17 +196,18 @@ export const ComboBuilder: React.FC<ComboBuilderProps> = ({ products, onClose, o
           </div>
         </div>
 
-        <div className="p-4 bg-[#09090B] border-t border-white/10/10">
-          <button
+        <div className="p-4 bg-[#FFFFFF] border-t border-[#EFE3D5] safe-bottom">
+          <motion.button
+            whileTap={{ scale: 0.97 }}
             onClick={handleConfirm}
-            className="w-full py-4 rounded-2xl bg-[#E11D48] text-white font-bold text-sm shadow-luxury flex items-center justify-between px-6"
+            className="w-full py-4 rounded-2xl btn-brand font-extrabold text-sm flex items-center justify-between px-5 active:scale-95 transition-transform"
           >
             <span>COMBO QO’SHISH (-10%)</span>
             <div className="text-right">
-              <span className="line-through text-xs text-white/60 mr-2">{formatUZS(rawTotal)}</span>
+              <span className="line-through text-xs text-white/75 mr-2">{formatUZS(rawTotal)}</span>
               <span>{formatUZS(finalPrice)}</span>
             </div>
-          </button>
+          </motion.button>
         </div>
       </motion.div>
     </motion.div>

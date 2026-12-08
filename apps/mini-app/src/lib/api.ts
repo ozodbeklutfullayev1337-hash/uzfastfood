@@ -1,6 +1,22 @@
 import { soundFX } from './sound';
 const API_URL = import.meta.env.VITE_API_URL || 'https://uzfastfood.onrender.com/api';
 
+export interface TelegramLocationData {
+  latitude: number;
+  longitude: number;
+  horizontal_accuracy?: number;
+}
+
+export interface TelegramLocationManager {
+  isInited?: boolean;
+  isLocationAvailable?: boolean;
+  isAccessRequested?: boolean;
+  isAccessGranted?: boolean;
+  init: (callback?: () => void) => void;
+  getLocation: (callback: (data: TelegramLocationData | null) => void) => void;
+  openSettings?: () => void;
+}
+
 declare global {
   interface Window {
     Telegram?: {
@@ -16,6 +32,9 @@ declare global {
         };
         ready: () => void;
         expand: () => void;
+        setHeaderColor?: (color: string) => void;
+        setBackgroundColor?: (color: string) => void;
+        LocationManager?: TelegramLocationManager;
         HapticFeedback?: {
           impactOccurred: (style: 'light' | 'medium' | 'heavy') => void;
           notificationOccurred: (type: 'success' | 'warning' | 'error') => void;
