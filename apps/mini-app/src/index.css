@@ -5,25 +5,23 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #FAF5EE;
+  --bg-canvas: #F7F3EE;
   --bg-card: #FFFFFF;
-  --bg-card-soft: #FFFDF9;
-  --brand-orange: #F26522;
-  --brand-orange-light: #FF7A33;
-  --brand-orange-dark: #D94E0F;
-  --peach-pill: #F3E8DC;
-  --peach-border: #EFE3D5;
-  --text-primary: #1E1916;
-  --text-secondary: #7A6F67;
-  --shadow-warm: 0 8px 24px rgba(139, 69, 19, 0.06);
+  --bg-sand: #EFE9E1;
+  --border-warm: #EAE2D8;
+  --brand-crimson: #C8102E;
+  --brand-crimson-dark: #A50D26;
+  --brand-amber: #E59A24;
+  --text-charcoal: #1A1614;
+  --text-espresso: #6E655F;
 }
 
 @layer base {
   html,
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #FAF5EE;
-    color: #1E1916;
+    background-color: #F7F3EE;
+    color: #1A1614;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
@@ -37,41 +35,39 @@
   scrollbar-width: none;
 }
 
-.warm-card {
+.cfa-card {
   background-color: #FFFFFF;
-  border: 1px solid #F0E6DA;
-  box-shadow: 0 8px 24px rgba(139, 69, 19, 0.06);
+  border: 1px solid #EAE2D8;
+  box-shadow: 0 6px 20px rgba(28, 22, 18, 0.05);
 }
 
-.warm-card-soft {
-  background-color: #FFFDF9;
-  border: 1px solid #EFE3D5;
-  box-shadow: 0 8px 24px rgba(139, 69, 19, 0.05);
+.cfa-sand-card {
+  background-color: #EFE9E1;
+  border: 1px solid #EAE2D8;
 }
 
-.btn-brand {
-  background: linear-gradient(135deg, #F26522 0%, #FF7A33 100%);
+.btn-crimson {
+  background: linear-gradient(135deg, #C8102E 0%, #A50D26 100%);
   color: #FFFFFF;
-  box-shadow: 0 8px 20px -4px rgba(242, 101, 34, 0.38);
+  box-shadow: 0 8px 18px rgba(200, 16, 46, 0.28);
 }
 
-.hero-orange-gradient {
-  background: linear-gradient(135deg, #F26522 0%, #D94E0F 100%);
+.btn-crimson:active {
+  background: #A50D26;
 }
 
-.btn-peach {
-  background-color: #F3E8DC;
-  color: #8C4A27;
+.hero-beige-gradient {
+  background: linear-gradient(135deg, #EFE5DA 0%, #E5D6C5 100%);
 }
 
-.shadow-warm {
-  box-shadow: 0 8px 24px rgba(139, 69, 19, 0.06);
+.shadow-soft {
+  box-shadow: 0 6px 20px rgba(28, 22, 18, 0.05);
 }
 
-.shadow-dock {
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05), 0 8px 28px rgba(139, 69, 19, 0.08);
+.shadow-crimson {
+  box-shadow: 0 8px 18px rgba(200, 16, 46, 0.35);
 }
 
 .safe-bottom {
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
 }

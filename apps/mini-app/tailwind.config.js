@@ -4,33 +4,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#FAF5EE',
-        alabaster: '#F8F2EA',
+        alabaster: '#F7F3EE',
+        sand: '#EFE9E1',
+        'sand-border': '#EAE2D8',
         surface: '#FFFFFF',
-        'surface-soft': '#FFFDF9',
-        brand: {
-          DEFAULT: '#F26522',
-          light: '#FF7A33',
-          dark: '#D94E0F',
-          tint: '#FFF5EF',
+        crimson: {
+          DEFAULT: '#C8102E',
+          hover: '#A50D26',
+          tint: '#FDF2F4',
         },
-        peach: {
-          DEFAULT: '#F3E8DC',
-          border: '#EFE3D5',
-          text: '#8C4A27',
+        amber: {
+          gold: '#E59A24',
         },
-        espresso: '#1E1916',
-        'warm-gray': '#7A6F67',
+        charcoal: '#1A1614',
+        espresso: '#6E655F',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         serif: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        warm: '0 8px 24px rgba(139, 69, 19, 0.06)',
-        'warm-lg': '0 14px 36px rgba(139, 69, 19, 0.10)',
-        orange: '0 10px 24px -4px rgba(242, 101, 34, 0.35)',
-        dock: '0 -4px 20px rgba(0, 0, 0, 0.05)',
+        soft: '0 6px 20px rgba(28, 22, 18, 0.05)',
+        'soft-lg': '0 14px 34px rgba(28, 22, 18, 0.10)',
+        crimson: '0 8px 18px rgba(200, 16, 46, 0.35)',
+        nav: '0 -4px 20px rgba(0, 0, 0, 0.04)',
       },
     },
   },

@@ -46,14 +46,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#FAF5EE] text-[#1E1916] flex flex-col justify-between overflow-hidden max-w-lg mx-auto">
-      {/* Top Bar */}
+    <div className="fixed inset-0 z-50 bg-[#F7F3EE] text-[#1A1614] flex flex-col justify-between overflow-hidden max-w-lg mx-auto">
       <div className="relative z-10 flex items-center justify-between px-5 pt-6">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl hero-orange-gradient flex items-center justify-center text-white shadow-orange">
+          <div className="w-9 h-9 rounded-xl btn-crimson flex items-center justify-center text-white">
             <Flame className="w-5 h-5 fill-white" />
           </div>
-          <span className="font-extrabold tracking-tight text-base text-[#F26522]">THE FAST FOOD</span>
+          <span className="font-extrabold tracking-tight text-base text-[#C8102E]">THE FAST FOOD</span>
         </div>
         <button
           onClick={() => {
@@ -61,13 +60,12 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
             localStorage.setItem('tff_onboarding_seen', '1');
             onComplete();
           }}
-          className="text-xs font-bold text-[#8C4A27] px-3.5 py-1.5 rounded-full bg-[#F3E8DC] active:scale-95 transition-transform"
+          className="text-xs font-bold text-[#1A1614] px-3.5 py-1.5 rounded-full bg-[#EFE9E1] border border-[#EAE2D8] active:scale-95 transition-transform"
         >
           O’tkazish
         </button>
       </div>
 
-      {/* Hero Photo Showcase */}
       <div className="relative flex-1 flex items-center justify-center px-5 py-4 min-h-0">
         <AnimatePresence mode="wait">
           <motion.div
@@ -76,11 +74,11 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -12 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full h-full max-h-[380px] rounded-[32px] overflow-hidden shadow-warm-lg border-4 border-white"
+            className="relative w-full h-full max-h-[380px] rounded-[28px] overflow-hidden shadow-soft-lg border-4 border-white"
           >
             <img src={current.image} alt={current.title} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1E1916]/40 via-transparent to-transparent" />
-            <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[#F26522] text-[11px] font-extrabold tracking-wider shadow-warm">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1A1614]/35 via-transparent to-transparent" />
+            <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[#C8102E] text-[11px] font-extrabold tracking-wider shadow-soft">
               <Sparkles className="w-3.5 h-3.5" />
               {current.tag}
             </div>
@@ -88,15 +86,13 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
         </AnimatePresence>
       </div>
 
-      {/* Bottom Card */}
       <div className="relative z-10 px-5 pb-8 pt-2 space-y-5 safe-bottom">
-        {/* Progress Indicator */}
         <div className="flex gap-2">
           {SLIDES.map((s, idx) => (
             <div
               key={s.id}
-              className={`h-1.5 rounded-full transition-all duration-400 ${
-                idx === step ? 'w-10 bg-[#F26522]' : idx < step ? 'w-5 bg-[#F26522]/45' : 'w-5 bg-[#E6D9CB]'
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                idx === step ? 'w-10 bg-[#C8102E]' : idx < step ? 'w-5 bg-[#C8102E]/45' : 'w-5 bg-[#DDD4C9]'
               }`}
             />
           ))}
@@ -111,17 +107,17 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
             transition={{ duration: 0.35 }}
             className="space-y-2"
           >
-            <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight text-[#1E1916]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight text-[#1A1614]">
               {current.title}
             </h1>
-            <p className="text-sm text-[#7A6F67] leading-relaxed">{current.subtitle}</p>
+            <p className="text-sm text-[#6E655F] leading-relaxed">{current.subtitle}</p>
           </motion.div>
         </AnimatePresence>
 
         <motion.button
           whileTap={{ scale: 0.96 }}
           onClick={handleNext}
-          className="w-full py-4 px-6 rounded-2xl btn-brand font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 active:scale-95 transition-transform"
+          className="w-full py-4 px-6 rounded-full btn-crimson font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 active:scale-95 transition-transform"
         >
           <span>{step === SLIDES.length - 1 ? 'BOSHLASH' : 'KEYINGISI'}</span>
           <ArrowRight className="w-5 h-5" />
